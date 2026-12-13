@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper">#F4EFE3</color>
+    <color name="ink">#24211D</color>
+    <!-- 桌面图标的底色 -->
+    <color name="launcher_bg">#F7F3EF</color>
+</resources>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">汇澜诗册</string>
+
+    <!-- 登录 -->
+    <string name="login_subtitle">词之彼川，诗之澜岸</string>
+    <string name="login_account_hint">账号</string>
+    <string name="login_seal_desc">印章</string>
+    <string name="login_password_hint">密码</string>
+    <string name="login_remember">记住密码</string>
+    <string name="login_button">登录</string>
+    <string name="login_go_register">还没有账号,去注册</string>
+    <string name="login_footer">诗三百,一言以蔽之,曰思无邪</string>
+    <string name="login_toast_no_account">账号不能为空</string>
+    <string name="login_toast_no_password">密码不能为空</string>
+    <string name="login_toast_wrong">账号或密码不对</string>
+    <string name="login_toast_welcome">欢迎回来</string>
+
+    <!-- 注册 -->
+    <string name="register_back">返回登录</string>
+    <string name="register_title">注册</string>
+    <string name="register_account_hint">账号(3 到 12 个字符)</string>
+    <string name="register_nickname_hint">昵称(可以不填)</string>
+    <string name="register_password_hint">密码(至少 6 位)</string>
+    <string name="register_confirm_hint">确认密码</string>
+    <string name="register_button">注 册</string>
+    <string name="register_toast_account_length">账号要 3 到 12 个字符</string>
+    <string name="register_toast_password_length">密码至少 6 位</string>
+    <string name="register_toast_not_same">两次输入的密码不一样</string>
+    <string name="register_toast_taken">这个账号已经有人用了</string>
+    <string name="register_toast_failed">注册失败,再试一次</string>
+    <string name="register_toast_ok">注册成功,去登录吧</string>
+
+    <!-- 主界面 -->
+    <string name="main_loading">正在翻开诗册…</string>
+    <string name="tab_home_char">诗</string>
+    <string name="tab_library_char">集</string>
+    <string name="tab_note_char">藏</string>
+    <string name="tab_mine_char">我</string>
+    <string name="tab_home">首页</string>
+    <string name="tab_library">诗库</string>
+    <string name="tab_note">藏诗</string>
+    <string name="tab_mine">我的</string>
+
+    <!-- 首页 -->
+    <string name="home_date">%1$d 月 %2$d 日</string>
+    <string name="home_daily_title">每日精选</string>
+    <string name="home_empty">还没有诗,检查一下数据</string>
+    <string name="home_shuffle">换一批</string>
+    <string name="home_open_hint">点开看注释、译文和赏析</string>
+    <string name="home_footer">与每一首诗的相遇都是一次灵魂的汇澜</string>
+
+    <!-- 诗库 -->
+    <string name="library_title">诗库</string>
+    <string name="library_count">%1$d 首</string>
+    <string name="library_search_hint">搜题目、作者或者诗里的字</string>
+    <string name="library_empty">没有找到,换个词试试</string>
+    <string name="filter_all">全部</string>
+
+    <!-- 朝代和文体(数据里存的是中文,显示的时候翻译) -->
+    <string name="dynasty_tang">唐</string>
+    <string name="dynasty_song">宋</string>
+    <string name="dynasty_five_dynasties">五代</string>
+    <string name="dynasty_yuan">元</string>
+    <string name="dynasty_ming">明</string>
+    <string name="dynasty_qing">清</string>
+    <string name="dynasty_pre_qin">先秦</string>
+    <string name="dynasty_han">汉</string>
+    <string name="dynasty_wei_jin">魏晋</string>
+    <string name="dynasty_north_south">南北朝</string>
+    <string name="dynasty_sui">隋</string>
+
+    <string name="style_five_jueju">五言绝句</string>
+    <string name="style_seven_jueju">七言绝句</string>
+    <string name="style_five_lvshi">五言律诗</string>
+    <string name="style_seven_lvshi">七言律诗</string>
+    <string name="style_five_gushi">五言古诗</string>
+    <string name="style_seven_gushi">七言古诗</string>
+    <string name="style_yuefu">乐府</string>
+    <string name="style_ci">词</string>
+    <string name="style_qu">曲</string>
+    <string name="style_gushi">古诗</string>
+
+    <!-- 藏诗 -->
+    <string name="note_title">藏诗</string>
+    <string name="note_subtitle">收藏的诗,读过的诗</string>
+    <string name="note_favorites">收藏 %1$d</string>
+    <string name="note_history">历史 %1$d</string>
+    <string name="note_manage">管理</string>
+    <string name="note_manage_done">完成</string>
+    <string name="note_delete_one">删</string>
+    <string name="note_clear_history">清空全部历史</string>
+    <string name="note_clear_confirm_title">清空浏览历史?</string>
+    <string name="note_clear_confirm_body">所有浏览记录都会被删掉,这个操作不能撤销。</string>
+    <string name="note_clear_confirm_ok">清空</string>
+    <string name="note_clear_confirm_cancel">算了</string>
+    <string name="note_no_favorites">还没有收藏,去诗库里挑一首吧</string>
+    <string name="note_no_history">还没读过诗</string>
+
+    <!-- 详情页 -->
+    <string name="detail_back">← 返回</string>
+    <string name="detail_favorite">收藏</string>
+    <string name="detail_favorited">已收藏</string>
+    <string name="detail_note">注释</string>
+    <string name="detail_translation">译文</string>
+    <string name="detail_analysis">赏析</string>
+    <string name="detail_author">作者</string>
+    <string name="detail_mark_note">注</string>
+    <string name="detail_mark_translation">译</string>
+    <string name="detail_mark_analysis">赏</string>
+    <string name="detail_mark_author">传</string>
+    <string name="detail_read">▷ 朗读</string>
+    <string name="detail_volume_zero">媒体音量为 0,先把音量调大一点再听</string>
+    <string name="detail_stop">■ 停止</string>
+    <string name="detail_reading_line">正在读第 %1$d 句</string>
+    <string name="detail_horizontal">横排</string>
+    <string name="detail_vertical">竖排</string>
+    <string name="detail_end">到底了</string>
+
+    <!-- 我的 -->
+    <string name="mine_title">我的</string>
+    <string name="mine_account">账号:%1$s</string>
+    <string name="mine_no_signature">还没有签名</string>
+    <string name="mine_edit">修改资料</string>
+    <string name="mine_edit_hint">头像、昵称和签名</string>
+    <string name="mine_theme">显示模式</string>
+    <string name="mine_theme_system">跟随系统</string>
+    <string name="mine_theme_light">浅色</string>
+    <string name="mine_theme_dark">深色</string>
+    <string name="mine_favorites">收藏</string>
+    <string name="mine_history">浏览历史</string>
+    <string name="mine_count">%1$d 首</string>
+    <string name="mine_stats">阅读统计</string>
+    <string name="mine_stats_hint">陶冶了多久情操</string>
+    <string name="mine_logout">退出登录</string>
+    <string name="mine_version">%1$s 1.0</string>
+
+    <!-- 修改资料 -->
+    <string name="edit_avatar_camera">拍照上传</string>
+    <string name="edit_avatar_gallery">从相册选择</string>
+    <string name="edit_avatar_dialog_title">换一张头像</string>
+    <string name="edit_avatar_dialog_cancel">取消</string>
+    <string name="edit_avatar_no_camera">这台设备没有可用的相机</string>
+    <string name="edit_avatar_change">更换头像</string>
+    <string name="edit_avatar_failed">这张图读不出来,换一张试试</string>
+    <string name="mine_avatar_desc">头像</string>
+    <string name="edit_title">修改资料</string>
+    <string name="edit_nickname">昵称</string>
+    <string name="edit_nickname_hint">写一个名字</string>
+    <string name="edit_signature">签名</string>
+    <string name="edit_signature_hint">一句话介绍自己</string>
+    <string name="edit_save">保存</string>
+    <string name="edit_cancel">取消</string>
+    <string name="edit_toast_empty">昵称不能为空</string>
+    <string name="edit_toast_too_long">昵称太长了</string>
+
+    <!-- 阅读统计 -->
+    <string name="stats_title">阅读统计</string>
+    <string name="stats_today">今天</string>
+    <string name="stats_total">累计</string>
+    <string name="stats_duration">时长</string>
+    <string name="stats_count">%1$d 首</string>
+    <string name="stats_minutes">%1$d 分钟</string>
+    <string name="stats_unit_poem">首</string>
+    <string name="stats_week">最近七天</string>
+    <string name="stats_day_minus6">六天前</string>
+    <string name="stats_day_minus5">五天前</string>
+    <string name="stats_day_minus4">四天前</string>
+    <string name="stats_day_minus3">三天前</string>
+    <string name="stats_day_minus2">前天</string>
+    <string name="stats_day_minus1">昨天</string>
+    <string name="stats_day_today">今天</string>
+
+    <!-- 分享 -->
+
+    <!-- AI -->
+    <string name="ai_title">问 AI</string>
+    <string name="ai_subtitle">%1$s · 只聊这一首</string>
+    <string name="ai_placeholder">想问什么?比如"这两句什么意思"</string>
+    <string name="ai_send">发送</string>
+    <string name="ai_thinking">AI 正在想…</string>
+    <string name="ai_online">在线</string>
+    <string name="ai_offline">离线</string>
+    <string name="ai_preset1">这首诗在讲什么</string>
+    <string name="ai_preset2">好在哪里</string>
+    <string name="ai_preset3">帮我记住它</string>
+    <string name="ai_no_key">还没填 Key。去「我的 → AI 设置」填一个,现在先用离线解析顶着。</string>
+    <string name="ai_empty">还没有问过,点上面的问题试试</string>
+    <string name="detail_ask_ai">问 AI</string>
+    <string name="mine_ai">AI 设置</string>
+    <string name="mine_ai_hint">Key、模型</string>
+    <string name="ai_settings_title">AI 设置</string>
+    <string name="ai_settings_key">接口 Key</string>
+    <string name="ai_settings_key_hint">sk-...(不填就用离线解析)</string>
+    <string name="ai_settings_model">模型</string>
+    <string name="ai_settings_url">接口地址</string>
+    <string name="ai_settings_save">保存</string>
+    <string name="ai_settings_tip">Key 只存在这台手机上,不会上传。接口是 OpenAI 兼容格式,换服务商改地址和模型就行。</string>
+    <string name="ai_settings_saved">保存好了</string>
+</resources>

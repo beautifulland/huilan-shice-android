@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Huilan Poems</string>
+
+    <!-- Sign in -->
+    <string name="login_subtitle">Rivers of verse, shores of poetry</string>
+    <string name="login_account_hint">Account</string>
+    <string name="login_seal_desc">seal</string>
+    <string name="login_password_hint">Password</string>
+    <string name="login_remember">Remember password</string>
+    <string name="login_button">Sign in</string>
+    <string name="login_go_register">No account yet? Sign up</string>
+    <string name="login_footer">The Odes, three hundred in all—one phrase: no stray thoughts.</string>
+    <string name="login_toast_no_account">Account cannot be empty</string>
+    <string name="login_toast_no_password">Password cannot be empty</string>
+    <string name="login_toast_wrong">Wrong account or password</string>
+    <string name="login_toast_welcome">Welcome back</string>
+
+    <!-- Sign up -->
+    <string name="register_back">Back to sign in</string>
+    <string name="register_title">Sign up</string>
+    <string name="register_account_hint">Account (3–12 characters)</string>
+    <string name="register_nickname_hint">Nickname (optional)</string>
+    <string name="register_password_hint">Password (at least 6 characters)</string>
+    <string name="register_confirm_hint">Confirm password</string>
+    <string name="register_button">SIGN UP</string>
+    <string name="register_toast_account_length">Account must be 3–12 characters</string>
+    <string name="register_toast_password_length">Password needs at least 6 characters</string>
+    <string name="register_toast_not_same">The two passwords don\'t match</string>
+    <string name="register_toast_taken">This account is already taken</string>
+    <string name="register_toast_failed">Sign-up failed, please try again</string>
+    <string name="register_toast_ok">Signed up — now sign in</string>
+
+    <!-- Main -->
+    <string name="main_loading">Opening the book…</string>
+    <string name="tab_home_char">P</string>
+    <string name="tab_library_char">L</string>
+    <string name="tab_note_char">N</string>
+    <string name="tab_mine_char">M</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_library">Poems</string>
+    <string name="tab_note">Notes</string>
+    <string name="tab_mine">Mine</string>
+
+    <!-- Home -->
+    <string name="home_date">%1$d/%2$d</string>
+    <string name="home_daily_title">DAILY PICKS</string>
+    <string name="home_empty">No poems loaded, check the data</string>
+    <string name="home_shuffle">Shuffle</string>
+    <string name="home_open_hint">Tap to see notes, translation and appreciation</string>
+    <string name="home_footer">Every poem you meet is another ripple on the soul</string>
+
+    <!-- Library -->
+    <string name="library_title">Poems</string>
+    <string name="library_count">%1$d poems</string>
+    <string name="library_search_hint">Search title, author or a line</string>
+    <string name="library_empty">Nothing found, try another word</string>
+    <string name="filter_all">All</string>
+
+    <!-- Dynasties and styles (stored in Chinese in the database) -->
+    <string name="dynasty_tang">Tang</string>
+    <string name="dynasty_song">Song</string>
+    <string name="dynasty_five_dynasties">Five Dynasties</string>
+    <string name="dynasty_yuan">Yuan</string>
+    <string name="dynasty_ming">Ming</string>
+    <string name="dynasty_qing">Qing</string>
+    <string name="dynasty_pre_qin">Pre-Qin</string>
+    <string name="dynasty_han">Han</string>
+    <string name="dynasty_wei_jin">Wei-Jin</string>
+    <string name="dynasty_north_south">N &amp; S Dynasties</string>
+    <string name="dynasty_sui">Sui</string>
+
+    <string name="style_five_jueju">5-char quatrain</string>
+    <string name="style_seven_jueju">7-char quatrain</string>
+    <string name="style_five_lvshi">5-char regulated verse</string>
+    <string name="style_seven_lvshi">7-char regulated verse</string>
+    <string name="style_five_gushi">5-char ancient verse</string>
+    <string name="style_seven_gushi">7-char ancient verse</string>
+    <string name="style_yuefu">Yuefu</string>
+    <string name="style_ci">Ci</string>
+    <string name="style_qu">Qu</string>
+    <string name="style_gushi">Ancient verse</string>
+
+    <!-- Notes -->
+    <string name="note_title">Notes</string>
+    <string name="note_subtitle">Saved poems, and what you have read</string>
+    <string name="note_favorites">Saved %1$d</string>
+    <string name="note_history">History %1$d</string>
+    <string name="note_manage">Manage</string>
+    <string name="note_manage_done">Done</string>
+    <string name="note_delete_one">Delete</string>
+    <string name="note_clear_history">Clear all history</string>
+    <string name="note_clear_confirm_title">Clear reading history?</string>
+    <string name="note_clear_confirm_body">All reading records will be removed. This cannot be undone.</string>
+    <string name="note_clear_confirm_ok">Clear</string>
+    <string name="note_clear_confirm_cancel">Cancel</string>
+    <string name="note_no_favorites">Nothing saved yet — pick one in Poems</string>
+    <string name="note_no_history">No reading history yet</string>
+
+    <!-- Detail -->
+    <string name="detail_back">← Back</string>
+    <string name="detail_favorite">Save</string>
+    <string name="detail_favorited">Saved</string>
+    <string name="detail_note">Notes</string>
+    <string name="detail_translation">Translation</string>
+    <string name="detail_analysis">Appreciation</string>
+    <string name="detail_author">Poet</string>
+    <string name="detail_mark_note">N</string>
+    <string name="detail_mark_translation">T</string>
+    <string name="detail_mark_analysis">A</string>
+    <string name="detail_mark_author">P</string>
+    <string name="detail_read">▷ Read aloud</string>
+    <string name="detail_volume_zero">Media volume is 0 — turn it up to hear the reading</string>
+    <string name="detail_stop">■ Stop</string>
+    <string name="detail_reading_line">Reading line %1$d</string>
+    <string name="detail_horizontal">Horizontal</string>
+    <string name="detail_vertical">Vertical</string>
+    <string name="detail_end">The end</string>
+
+    <!-- Mine -->
+    <string name="mine_title">Mine</string>
+    <string name="mine_account">Account: %1$s</string>
+    <string name="mine_no_signature">No signature yet</string>
+    <string name="mine_edit">Edit profile</string>
+    <string name="mine_edit_hint">Avatar, nickname, signature</string>
+    <string name="mine_theme">Appearance</string>
+    <string name="mine_theme_system">System</string>
+    <string name="mine_theme_light">Light</string>
+    <string name="mine_theme_dark">Dark</string>
+    <string name="mine_favorites">Saved</string>
+    <string name="mine_history">History</string>
+    <string name="mine_count">%1$d</string>
+    <string name="mine_stats">Reading stats</string>
+    <string name="mine_stats_hint">How long you have been reading</string>
+    <string name="mine_logout">Sign out</string>
+    <string name="mine_version">%1$s 1.0</string>
+
+    <!-- Edit profile -->
+    <string name="edit_avatar_camera">Take a photo</string>
+    <string name="edit_avatar_gallery">Choose from gallery</string>
+    <string name="edit_avatar_dialog_title">Change avatar</string>
+    <string name="edit_avatar_dialog_cancel">Cancel</string>
+    <string name="edit_avatar_no_camera">No camera available on this device</string>
+    <string name="edit_avatar_change">Change avatar</string>
+    <string name="edit_avatar_failed">Could not read that image, try another one</string>
+    <string name="mine_avatar_desc">avatar</string>
+    <string name="edit_title">Edit profile</string>
+    <string name="edit_nickname">Nickname</string>
+    <string name="edit_nickname_hint">Your name</string>
+    <string name="edit_signature">Signature</string>
+    <string name="edit_signature_hint">One line about you</string>
+    <string name="edit_save">Save</string>
+    <string name="edit_cancel">Cancel</string>
+    <string name="edit_toast_empty">Nickname cannot be empty</string>
+    <string name="edit_toast_too_long">Nickname is too long</string>
+
+    <!-- Reading stats -->
+    <string name="stats_title">Reading stats</string>
+    <string name="stats_today">Today</string>
+    <string name="stats_total">Total</string>
+    <string name="stats_duration">Time</string>
+    <string name="stats_count">%1$d poems</string>
+    <string name="stats_minutes">%1$d min</string>
+    <string name="stats_unit_poem">poems</string>
+    <string name="stats_week">LAST SEVEN DAYS</string>
+    <string name="stats_day_minus6">6d ago</string>
+    <string name="stats_day_minus5">5d ago</string>
+    <string name="stats_day_minus4">4d ago</string>
+    <string name="stats_day_minus3">3d ago</string>
+    <string name="stats_day_minus2">2d ago</string>
+    <string name="stats_day_minus1">Yesterday</string>
+    <string name="stats_day_today">Today</string>
+
+    <!-- Share -->
+
+    <!-- AI -->
+    <string name="ai_title">Ask AI</string>
+    <string name="ai_subtitle">%1$s · only this poem</string>
+    <string name="ai_placeholder">Ask anything, e.g. what do these two lines mean?</string>
+    <string name="ai_send">Send</string>
+    <string name="ai_thinking">AI is thinking…</string>
+    <string name="ai_online">Online</string>
+    <string name="ai_offline">Offline</string>
+    <string name="ai_preset1">What is this poem about</string>
+    <string name="ai_preset2">Why is it good</string>
+    <string name="ai_preset3">Help me memorize it</string>
+    <string name="ai_no_key">No API key yet. Add one in Mine → AI settings; offline notes are used for now.</string>
+    <string name="ai_empty">Nothing asked yet — try one of the questions above</string>
+    <string name="detail_ask_ai">Ask AI</string>
+    <string name="mine_ai">AI settings</string>
+    <string name="mine_ai_hint">Key, model</string>
+    <string name="ai_settings_title">AI settings</string>
+    <string name="ai_settings_key">API key</string>
+    <string name="ai_settings_key_hint">sk-... (leave empty to use offline notes)</string>
+    <string name="ai_settings_model">Model</string>
+    <string name="ai_settings_url">Endpoint</string>
+    <string name="ai_settings_save">Save</string>
+    <string name="ai_settings_tip">The key stays on this phone. The endpoint is OpenAI-compatible, so switching providers only needs a new URL and model name.</string>
+    <string name="ai_settings_saved">Saved</string>
+</resources>
