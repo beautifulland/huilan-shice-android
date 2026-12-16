@@ -95,14 +95,18 @@ class PoemDao(private val helper: DbHelper) {
 
     fun getHistory(userId: Int): List<Poem> {
         val list = ArrayList<Poem>()
+        val seen = HashSet<Int>()
         val cursor = helper.readableDatabase.rawQuery(
-            "select p.* from poems p where p.id in " +
-                    "(select poem_id from history where user_id = ? group by poem_id) " +
-                    "order by (select max(read_time) from history h where h.user_id = ? and h.poem_id = p.id) desc",
-            arrayOf(userId.toString(), userId.toString())
+            "select p.* from history h join poems p on p.id = h.poem_id " +
+                    "where h.user_id = ? order by h.read_time desc",
+            arrayOf(userId.toString())
         )
         while (cursor.moveToNext()) {
-            list.add(readPoem(cursor))
+            val poem = readPoem(cursor)
+            if (!seen.contains(poem.id)) {
+                seen.add(poem.id)
+                list.add(poem)
+            }
         }
         cursor.close()
         return list
@@ -175,22 +179,22 @@ class PoemDao(private val helper: DbHelper) {
     }
 
     fun last7Days(userId: Int): List<Int> {
-        val result = ArrayList<Int>()
+        val counts = IntArray(7)
         val day = 24L * 60 * 60 * 1000
-        val today = todayStart()
-        for (i in 6 downTo 0) {
-            val start = today - i * day
-            val end = start + day
-            val cursor = helper.readableDatabase.rawQuery(
-                "select count(distinct poem_id) from history " +
-                        "where user_id = ? and read_time >= ? and read_time < ?",
-                arrayOf(userId.toString(), start.toString(), end.toString())
-            )
-            cursor.moveToFirst()
-            result.add(cursor.getInt(0))
-            cursor.close()
+        val startDay = todayStart() - 6 * day
+        val cursor = helper.readableDatabase.rawQuery(
+            "select read_time from history where user_id = ? and read_time >= ?",
+            arrayOf(userId.toString(), startDay.toString())
+        )
+        while (cursor.moveToNext()) {
+            val t = cursor.getLong(0)
+            val index = ((t - startDay) / day).toInt()
+            if (index >= 0 && index <= 6) {
+                counts[index] = counts[index] + 1
+            }
         }
-        return result
+        cursor.close()
+        return counts.toList()
     }
 
     private fun todayStart(): Long {
@@ -204,16 +208,16 @@ class PoemDao(private val helper: DbHelper) {
 
     private fun readPoem(cursor: Cursor): Poem {
         return Poem(
-            id = cursor.getInt(cursor.getColumnIndexOrThrow("id")),
-            title = cursor.getString(cursor.getColumnIndexOrThrow("title")),
-            author = cursor.getString(cursor.getColumnIndexOrThrow("author")),
-            dynasty = cursor.getString(cursor.getColumnIndexOrThrow("dynasty")),
-            style = cursor.getString(cursor.getColumnIndexOrThrow("style")),
-            content = cursor.getString(cursor.getColumnIndexOrThrow("content")),
-            note = cursor.getString(cursor.getColumnIndexOrThrow("note")),
-            translation = cursor.getString(cursor.getColumnIndexOrThrow("translation")),
-            analysis = cursor.getString(cursor.getColumnIndexOrThrow("analysis")),
-            authorIntro = cursor.getString(cursor.getColumnIndexOrThrow("author_intro"))
+            id = cursor.getInt(0),
+            title = cursor.getString(1),
+            author = cursor.getString(2),
+            dynasty = cursor.getString(3),
+            style = cursor.getString(4),
+            content = cursor.getString(5),
+            note = cursor.getString(6),
+            translation = cursor.getString(7),
+            analysis = cursor.getString(8),
+            authorIntro = cursor.getString(9)
         )
     }
 }
