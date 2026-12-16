@@ -31,10 +31,8 @@ import com.example.shijian.data.PoemDao
 import com.example.shijian.model.Poem
 import com.example.shijian.ui.components.BrushCharText
 import com.example.shijian.ui.theme.LocalInk
-import kotlin.random.Random
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.util.Calendar
 
 @Composable
 fun MainScreen(
@@ -59,35 +57,21 @@ fun MainScreen(
 
     var userVersion by remember { mutableStateOf(0) }
     val user = remember(userVersion) { helper.getUser(userId) }
-    val calendar = Calendar.getInstance()
 
     // 每天挑三首短一点的,太长的卡片放不下
-    // 先找唐宋的,不够就用别的
-    val pickPool = remember(poems) {
-        val shortPoems = poems.filter { it.content.length <= 60 && it.content.split("\n").size <= 6 }
-        val tangSong = shortPoems.filter { it.dynasty == "唐" || it.dynasty == "宋" }
-        when {
-            tangSong.isNotEmpty() -> tangSong
-            shortPoems.isNotEmpty() -> shortPoems
-            else -> poems
-        }
+    val pool = remember(poems) {
+        val shortPoems = poems.filter { it.content.length <= 60 }
+        if (shortPoems.isEmpty()) poems else shortPoems
     }
 
-    // 换一批:把现在这三首排除掉再随机
-    var pickRound by remember { mutableStateOf(0) }
-    var pickedIds by remember { mutableStateOf(setOf<Int>()) }
-    val picks = remember(pickRound, pickPool) {
-        val random = if (pickRound == 0) {
-            Random(calendar.get(Calendar.DAY_OF_YEAR))
-        } else {
-            Random(System.currentTimeMillis())
-        }
-        pickBatch(pickPool, 3, pickedIds, random)
+    // 随机挑三首当今日精选
+    var picks by remember { mutableStateOf(listOf<Poem>()) }
+    LaunchedEffect(pool) {
+        picks = pool.shuffled().take(3)
     }
 
     fun shufflePicks() {
-        pickedIds = picks.map { it.id }.toSet()
-        pickRound = pickRound + 1
+        picks = pool.shuffled().take(3)
     }
 
     var tab by remember { mutableStateOf(0) }
@@ -308,23 +292,4 @@ private fun BottomBar(selected: Int, onSelect: (Int) -> Unit) {
             }
         }
     }
-}
-
-private fun pickBatch(
-    pool: List<Poem>,
-    count: Int,
-    exclude: Set<Int>,
-    random: Random
-): List<Poem> {
-    val result = ArrayList<Poem>()
-    for (poem in pool.shuffled(random)) {
-        if (poem.id in exclude) {
-            continue
-        }
-        result.add(poem)
-        if (result.size == count) {
-            break
-        }
-    }
-    return result
 }
