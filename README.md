@@ -15,11 +15,7 @@
 - 问 AI:针对当前这首诗提问,没填 Key 或者没网就用诗里的注释、译文拼一个回答
 - 深色模式、中英文
 
-## 怎么跑
 
-1. 用 Android Studio 打开这个文件夹
-2. 等 Gradle 同步完,点运行
-3. 演示账号:`demo` / `123456`,也可以自己注册
 
 ## 目录
 
@@ -35,7 +31,6 @@ app/src/main/java/com/example/shijian/
 └── util/                朗读和头像
 ```
 
-界面文字都放在 `res/values/strings.xml`,英文在 `values-en/strings.xml`。
 
 
 ## 用到的东西
@@ -44,15 +39,14 @@ app/src/main/java/com/example/shijian/
 - Jetpack Compose
 - SQLite(用的系统自带 SQLiteOpenHelper)
 - 系统自带的 TextToSpeech 做朗读
-- 数据库、网络、加密都没引第三方库,网络用 HttpURLConnection,JSON 用 org.json
+- 网络用 HttpURLConnection,JSON 用 org.json
 
 ## 做的时候踩的坑
 
-- 输入框的占位文字一开始放在输入框下面,结果点「密码」两个字点不到框里,弄了半天才发现文字把点击挡住了,后来把占位文字和输入框叠在同一个 Box 里
 - 详情页按返回键直接退出了 App,查了好久才知道要自己处理返回键
 - 诗有一千多首,一开始一次全读出来,打开要等好久,后来列表只读题目作者正文,点进去再读注释译文
-- 朗读在模拟器上死活没声音,日志里明明合成了,后来改成先存成文件再自己播才有声
-- 手机拍的照片传上去有时候是倒的,大半夜对着屏幕看了半天,才知道照片里记了方向
+- 朗读在模拟器上没声音,日志里明明合成了,后来改成先存成文件再自己播才有声
+- 手机拍的照片传上去有时候是倒的
 
 ## 还不太满意的地方
 
@@ -60,9 +54,4 @@ app/src/main/java/com/example/shijian/
 - 注释和译文还是只有中文,英文界面只翻了界面文字
 - 深浅色切换有时候要来回点一下才更新,大概是哪里状态没接好
 
-## 版权
 
-- 诗词原文都是古人的,公版
-- 注释、译文、赏析来自上面那个开源仓库(MIT)
-- 背景水墨图、图标、印章都是自己准备的
-- 书法字用的是 [马善政毛笔楷](https://fonts.google.com/specimen/Ma+Shan+Zheng)(OFL 1.1)
