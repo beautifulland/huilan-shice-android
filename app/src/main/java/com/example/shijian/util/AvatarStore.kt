@@ -11,6 +11,7 @@ import java.io.FileOutputStream
 
 object AvatarStore {
 
+    // 头像最长边 512,太大了占地方
     private const val MAX_SIDE = 512
 
     fun fileFor(context: Context, userId: Int): File {
@@ -19,58 +20,17 @@ object AvatarStore {
 
     fun save(context: Context, userId: Int, uri: Uri): Boolean {
         return try {
-            // 先量一下图片多大,不读进内存
-            val bounds = BitmapFactory.Options()
-            bounds.inJustDecodeBounds = true
-            val firstStream = context.contentResolver.openInputStream(uri)
-            if (firstStream == null) {
-                return false
-            }
-            BitmapFactory.decodeStream(firstStream, null, bounds)
-            firstStream.close()
-            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
-                return false
-            }
+            val bitmap = context.contentResolver.openInputStream(uri)?.use {
+                BitmapFactory.decodeStream(it)
+            } ?: return false
 
-            // 再按比例读出来,大图直接读会卡
-            val options = BitmapFactory.Options()
-            options.inSampleSize = sampleSize(bounds.outWidth, bounds.outHeight)
-            val secondStream = context.contentResolver.openInputStream(uri)
-            if (secondStream == null) {
-                return false
-            }
-            val decoded = BitmapFactory.decodeStream(secondStream, null, options)
-            secondStream.close()
-            if (decoded == null) {
-                return false
-            }
-
-            // 照片方向可能不对,按文件里的标记转一下
-            val upright = applyExifOrientation(context, uri, decoded)
-            if (upright !== decoded) {
-                decoded.recycle()
-            }
-
-            // 缩到 512 以内再存
-            val scale = MAX_SIDE.toFloat() / maxOf(upright.width, upright.height)
-            val scaled = if (scale < 1f) {
-                Bitmap.createScaledBitmap(
-                    upright,
-                    (upright.width * scale).toInt().coerceAtLeast(1),
-                    (upright.height * scale).toInt().coerceAtLeast(1),
-                    true
-                )
-            } else {
-                upright
-            }
+            // 照片方向可能不对,先转正
+            val fixed = fixRotation(context, uri, bitmap)
+            val scaled = scale(fixed)
 
             FileOutputStream(fileFor(context, userId)).use { out ->
                 scaled.compress(Bitmap.CompressFormat.JPEG, 90, out)
             }
-            if (scaled !== upright) {
-                upright.recycle()
-            }
-            scaled.recycle()
             true
         } catch (e: Exception) {
             false
@@ -89,7 +49,8 @@ object AvatarStore {
         }
     }
 
-    private fun applyExifOrientation(context: Context, uri: Uri, bitmap: Bitmap): Bitmap {
+    // 有些照片是竖着拍的,方向记在文件里,要转一下
+    private fun fixRotation(context: Context, uri: Uri, bitmap: Bitmap): Bitmap {
         var orientation = ExifInterface.ORIENTATION_NORMAL
         try {
             val stream = context.contentResolver.openInputStream(uri)
@@ -103,40 +64,34 @@ object AvatarStore {
         } catch (e: Exception) {
             orientation = ExifInterface.ORIENTATION_NORMAL
         }
-        if (orientation == ExifInterface.ORIENTATION_NORMAL) {
+
+        val degrees = when (orientation) {
+            ExifInterface.ORIENTATION_ROTATE_90 -> 90f
+            ExifInterface.ORIENTATION_ROTATE_180 -> 180f
+            ExifInterface.ORIENTATION_ROTATE_270 -> 270f
+            else -> 0f
+        }
+        if (degrees == 0f) {
             return bitmap
         }
 
         val matrix = Matrix()
-        when (orientation) {
-            ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> matrix.setScale(-1f, 1f)
-            ExifInterface.ORIENTATION_ROTATE_180 -> matrix.setRotate(180f)
-            ExifInterface.ORIENTATION_FLIP_VERTICAL -> matrix.setScale(1f, -1f)
-            ExifInterface.ORIENTATION_TRANSPOSE -> {
-                matrix.setRotate(90f)
-                matrix.postScale(-1f, 1f)
-            }
-            ExifInterface.ORIENTATION_ROTATE_90 -> matrix.setRotate(90f)
-            ExifInterface.ORIENTATION_TRANSVERSE -> {
-                matrix.setRotate(-90f)
-                matrix.postScale(-1f, 1f)
-            }
-            ExifInterface.ORIENTATION_ROTATE_270 -> matrix.setRotate(-90f)
-            else -> return bitmap
-        }
-
-        return try {
-            Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
-        } catch (e: Exception) {
-            bitmap
-        }
+        matrix.setRotate(degrees)
+        return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
     }
 
-    private fun sampleSize(width: Int, height: Int): Int {
-        var sample = 1
-        while (width / (sample * 2) >= MAX_SIDE && height / (sample * 2) >= MAX_SIDE) {
-            sample *= 2
+    // 缩到 512 以内
+    private fun scale(bitmap: Bitmap): Bitmap {
+        val max = maxOf(bitmap.width, bitmap.height)
+        if (max <= MAX_SIDE) {
+            return bitmap
         }
-        return sample
+        val ratio = MAX_SIDE.toFloat() / max
+        return Bitmap.createScaledBitmap(
+            bitmap,
+            (bitmap.width * ratio).toInt(),
+            (bitmap.height * ratio).toInt(),
+            true
+        )
     }
 }

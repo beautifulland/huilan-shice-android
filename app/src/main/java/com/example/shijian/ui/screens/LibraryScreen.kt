@@ -23,8 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
@@ -37,7 +35,6 @@ import com.example.shijian.ui.dynastyText
 import com.example.shijian.ui.styleText
 import com.example.shijian.ui.components.BrushPageTitle
 import com.example.shijian.ui.theme.LocalInk
-import androidx.compose.foundation.layout.size
 
 @Composable
 fun LibraryScreen(
@@ -99,17 +96,11 @@ fun LibraryScreen(
             }
 
             Spacer(Modifier.height(6.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                // 放大镜自己画的,不想引图标库
-                SearchMagnifier(color = ink.inkLight)
-                Spacer(Modifier.width(8.dp))
-                InkTextField(
-                    value = keyword,
-                    placeholder = stringResource(R.string.library_search_hint),
-                    onValueChange = { keyword = it },
-                    modifier = Modifier.weight(1f)
-                )
-            }
+            InkTextField(
+                value = keyword,
+                placeholder = stringResource(R.string.library_search_hint),
+                onValueChange = { keyword = it }
+            )
 
             // 本来想在数据库里搜,后来发现就一千多首,直接在内存里筛也一样快
             // 两排筛选:上面朝代,下面文体
@@ -148,22 +139,7 @@ fun LibraryScreen(
         } else {
             // 列表后面垫一层纸,不然小字压在画上看不清
             Box(modifier = Modifier.fillMaxSize()) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(
-                            Brush.verticalGradient(
-                                colors = listOf(
-                                    Color.Transparent,
-                                    ink.paper.copy(alpha = 0.55f),
-                                    ink.paper.copy(alpha = 0.55f),
-                                    Color.Transparent
-                                ),
-                                startY = 0f,
-                                endY = 2400f
-                            )
-                        )
-                )
+                Box(modifier = Modifier.fillMaxSize().background(ink.paper.copy(alpha = 0.35f)))
                 LazyColumn(modifier = Modifier.fillMaxSize()) {
                     items(result) { poem ->
                         Column(
@@ -216,32 +192,4 @@ private fun FilterChip(text: String, selected: Boolean, onClick: () -> Unit) {
             .clickable { onClick() }
             .padding(vertical = 8.dp)
     )
-}
-
-@Composable
-private fun SearchMagnifier(color: androidx.compose.ui.graphics.Color) {
-    androidx.compose.foundation.Canvas(modifier = Modifier.size(17.dp)) {
-        val stroke = 1.5.dp.toPx()
-        val radius = size.minDimension * 0.32f
-        val center = androidx.compose.ui.geometry.Offset(
-            size.width * 0.40f,
-            size.height * 0.40f
-        )
-        drawCircle(
-            color = color,
-            radius = radius,
-            center = center,
-            style = androidx.compose.ui.graphics.drawscope.Stroke(width = stroke)
-        )
-        // 圆下面伸出来一根当手柄
-        val startX = center.x + radius * 0.72f
-        val startY = center.y + radius * 0.72f
-        drawLine(
-            color = color,
-            start = androidx.compose.ui.geometry.Offset(startX, startY),
-            end = androidx.compose.ui.geometry.Offset(size.width * 0.94f, size.height * 0.94f),
-            strokeWidth = stroke,
-            cap = androidx.compose.ui.graphics.StrokeCap.Round
-        )
-    }
 }
