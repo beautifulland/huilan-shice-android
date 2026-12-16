@@ -1,22 +1,18 @@
 package com.example.shijian.data
 
 import android.util.Base64
+import java.security.MessageDigest
 import java.security.SecureRandom
-import javax.crypto.SecretKeyFactory
-import javax.crypto.spec.PBEKeySpec
 
 object PasswordHasher {
 
-    private const val ITERATIONS = 10000
-    private const val KEY_LENGTH = 256
-    private const val SALT_LENGTH = 16
-
+    // 存成"随机盐$摘要",这样一样的密码存出来也不一样
     fun hash(password: String): String {
-        val salt = ByteArray(SALT_LENGTH)
+        val salt = ByteArray(16)
         SecureRandom().nextBytes(salt)
-        val digest = digest(password, salt)
-        return Base64.encodeToString(salt, Base64.NO_WRAP) + "$" +
-                Base64.encodeToString(digest, Base64.NO_WRAP)
+        val saltText = Base64.encodeToString(salt, Base64.NO_WRAP)
+        val digest = sha256(password + saltText)
+        return saltText + "$" + Base64.encodeToString(digest, Base64.NO_WRAP)
     }
 
     fun verify(password: String, stored: String): Boolean {
@@ -28,25 +24,21 @@ object PasswordHasher {
         if (parts.size != 2) {
             return false
         }
-        return try {
-            val salt = Base64.decode(parts[0], Base64.NO_WRAP)
-            val expected = Base64.decode(parts[1], Base64.NO_WRAP)
-            digest(password, salt).contentEquals(expected)
+        val saltText = parts[0]
+        val expected = try {
+            Base64.decode(parts[1], Base64.NO_WRAP)
         } catch (e: Exception) {
-            false
+            return false
         }
+        return sha256(password + saltText).contentEquals(expected)
     }
 
     fun isLegacy(stored: String): Boolean {
         return !stored.contains("$")
     }
 
-    private fun digest(password: String, salt: ByteArray): ByteArray {
-        val spec = PBEKeySpec(password.toCharArray(), salt, ITERATIONS, KEY_LENGTH)
-        return try {
-            SecretKeyFactory.getInstance("PBKDF2WithHmacSHA1").generateSecret(spec).encoded
-        } finally {
-            spec.clearPassword()
-        }
+    private fun sha256(text: String): ByteArray {
+        val md = MessageDigest.getInstance("SHA-256")
+        return md.digest(text.toByteArray())
     }
 }
