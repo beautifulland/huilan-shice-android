@@ -34,7 +34,6 @@ fun StatsScreen(
 ) {
     val ink = LocalInk.current
 
-    // 找最高的那根柱子,其他柱子按比例画
     var maxCount = 1
     for (n in week) {
         if (n > maxCount) {
@@ -80,7 +79,6 @@ fun StatsScreen(
         )
         Spacer(Modifier.height(16.dp))
 
-        // 七根柱子,高度按当天读了几首来算
         val dayNames = listOf(
             stringResource(R.string.stats_day_minus6),
             stringResource(R.string.stats_day_minus5),

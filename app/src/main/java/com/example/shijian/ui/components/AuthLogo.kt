@@ -20,8 +20,6 @@ import com.example.shijian.R
 
 private val logoFont = BrushFont
 
-// 这四个字的位置和大小是对着效果图一点点挪出来的
-// 毛笔字看着小,其实字比字号小一圈
 private val charLayout = listOf(
     CharSlot("汇", size = 73.sp, x = 42.dp, y = 16.dp),
     CharSlot("澜", size = 67.sp, x = 73.dp, y = 76.dp),

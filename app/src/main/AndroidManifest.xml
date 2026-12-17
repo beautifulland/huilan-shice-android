@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- AI 问答要联网,别的功能都是离线的 -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
@@ -22,7 +21,6 @@
             </intent-filter>
         </activity>
 
-        <!-- 分享诗笺图片的时候用,把缓存目录里的图片临时给别的应用读 -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

@@ -27,7 +27,7 @@ fun HomeSectionTitle(useBrush: Boolean, modifier: Modifier = Modifier) {
     }
 
     val chars = listOf("每", "日", "精", "选")
-    // 让「日」比别的字低一点,别四个一样齐
+
     val shifts = listOf(0.dp, 3.5.dp, 0.dp, 0.dp)
 
     Row(modifier = modifier) {

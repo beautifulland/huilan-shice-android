@@ -47,7 +47,7 @@ fun LoginScreen(
     onGoRegister: () -> Unit
 ) {
     val ink = LocalInk.current
-    // 键盘一弹就往下滚,别把登录按钮挡住
+
     val scrollState = rememberScrollState()
     val imeBottom = WindowInsets.ime.getBottom(LocalDensity.current)
     LaunchedEffect(imeBottom) {
@@ -58,7 +58,6 @@ fun LoginScreen(
     val context = LocalContext.current
     val session = remember { Session(context) }
 
-    // 刚注册完的话,账号先填好
     val startAccount = if (prefillAccount.isEmpty()) session.rememberAccount() else prefillAccount
     val startPassword = if (prefillAccount.isEmpty()) session.rememberPassword() else ""
 
@@ -69,14 +68,13 @@ fun LoginScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            // 键盘弹出来页面能滚,输入框不会被挡
+
             .verticalScroll(scrollState)
             .imePadding()
             .padding(horizontal = 34.dp)
     ) {
         Spacer(Modifier.height(93.dp))
 
-        // 书名用毛笔字错落排,旁边盖个小红章
         AuthLogo(modifier = Modifier.align(Alignment.CenterHorizontally))
 
         Spacer(Modifier.height(9.dp))
@@ -105,7 +103,7 @@ fun LoginScreen(
 
         Spacer(Modifier.height(18.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            // 自己画的小方框,颜色才能跟主题一样
+
             Box(
                 modifier = Modifier
                     .size(13.dp)
@@ -132,7 +130,7 @@ fun LoginScreen(
             } else if (password.isEmpty()) {
                 Toast.makeText(context, R.string.login_toast_no_password, Toast.LENGTH_SHORT).show()
             } else {
-                // 去用户表里核对账号密码
+
                 val db = DbHelper(context)
                 val userId = db.checkLogin(account, password)
                 if (userId == -1) {

@@ -13,7 +13,6 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import com.example.shijian.ui.theme.LocalInk
 
-// TODO 长一点的词竖排会超出屏幕,以后再说
 @Composable
 fun VerticalPoemText(
     lines: List<String>,
@@ -28,7 +27,7 @@ fun VerticalPoemText(
             .horizontalScroll(rememberScrollState())
             .padding(start = 4.dp)
     ) {
-        // 从右边开始摆,最后一句在最左边
+
         for (i in lines.size - 1 downTo 0) {
             val color = if (i == currentLine) ink.cinnabar else ink.ink
             Column(modifier = Modifier.padding(end = 16.dp)) {

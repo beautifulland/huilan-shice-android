@@ -14,7 +14,6 @@ class DbHelper(private val context: Context) : SQLiteOpenHelper(context, DB_NAME
         const val DB_VERSION = 4
     }
 
-    // 第一次装好 App 要做的事:建表、灌诗、放一个演示账号
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
             "create table users (" +
@@ -27,7 +26,6 @@ class DbHelper(private val context: Context) : SQLiteOpenHelper(context, DB_NAME
         createPoemTables(db)
         importPoems(db)
 
-        // 演示账号,答辩的时候方便直接登进去
         val values = ContentValues()
         values.put("account", "demo")
         values.put("password", PasswordHasher.hash("123456"))
@@ -37,14 +35,14 @@ class DbHelper(private val context: Context) : SQLiteOpenHelper(context, DB_NAME
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        // 老版本升上来,把缺的表补上
+
         if (oldVersion < 2) {
             createPoemTables(db)
         }
         if (oldVersion == 2) {
             db.execSQL("alter table history add column duration integer default 0")
         }
-        // 诗变多了,重新导一遍,已经有的跳过
+
         if (oldVersion < 4) {
             importPoems(db)
         }
@@ -70,9 +68,9 @@ class DbHelper(private val context: Context) : SQLiteOpenHelper(context, DB_NAME
     }
 
     private fun importPoems(db: SQLiteDatabase) {
-        // 万一 json 坏了也别崩,大不了没有诗
+
         try {
-            // 先把库里已有的读出来,判断重复就快了
+
             val existing = HashSet<String>()
             val cursor = db.rawQuery("select title, author from poems", null)
             while (cursor.moveToNext()) {
@@ -112,7 +110,7 @@ class DbHelper(private val context: Context) : SQLiteOpenHelper(context, DB_NAME
                 db.endTransaction()
             }
         } catch (e: Exception) {
-            // 出错就算了,列表页会显示 0 首
+
         }
     }
 
@@ -141,7 +139,7 @@ class DbHelper(private val context: Context) : SQLiteOpenHelper(context, DB_NAME
             val stored = cursor.getString(1) ?: ""
             if (PasswordHasher.verify(password, stored)) {
                 id = cursor.getInt(0)
-                // 以前存的是明文,这次登录成功就顺手改掉
+
                 if (PasswordHasher.isLegacy(stored)) {
                     val values = ContentValues()
                     values.put("password", PasswordHasher.hash(password))

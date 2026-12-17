@@ -28,7 +28,7 @@ fun AuthBackground(modifier: Modifier = Modifier, content: @Composable () -> Uni
 
         Canvas(modifier = Modifier.fillMaxSize()) {
             if (dark) {
-                // 深色的时候画太亮,压暗一点
+
                 drawRect(color = ink.paper.copy(alpha = 0.84f))
             } else {
                 val veil = Color(0xFFF3EEE2)

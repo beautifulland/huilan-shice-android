@@ -11,7 +11,6 @@ import java.io.FileOutputStream
 
 object AvatarStore {
 
-    // 头像最长边 512,太大了占地方
     private const val MAX_SIDE = 512
 
     fun fileFor(context: Context, userId: Int): File {
@@ -24,7 +23,6 @@ object AvatarStore {
                 BitmapFactory.decodeStream(it)
             } ?: return false
 
-            // 照片方向可能不对,先转正
             val fixed = fixRotation(context, uri, bitmap)
             val scaled = scale(fixed)
 
@@ -49,7 +47,6 @@ object AvatarStore {
         }
     }
 
-    // 有些照片是竖着拍的,方向记在文件里,要转一下
     private fun fixRotation(context: Context, uri: Uri, bitmap: Bitmap): Bitmap {
         var orientation = ExifInterface.ORIENTATION_NORMAL
         try {
@@ -80,7 +77,6 @@ object AvatarStore {
         return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
     }
 
-    // 缩到 512 以内
     private fun scale(bitmap: Bitmap): Bitmap {
         val max = maxOf(bitmap.width, bitmap.height)
         if (max <= MAX_SIDE) {

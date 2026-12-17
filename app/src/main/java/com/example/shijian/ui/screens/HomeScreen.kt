@@ -54,7 +54,6 @@ fun HomeScreen(
     ) {
         Spacer(Modifier.height(18.dp))
 
-        // 顶上一行日期
         Text(
             text = stringResource(R.string.home_date, month, day),
             color = ink.inkLight,
@@ -64,11 +63,11 @@ fun HomeScreen(
 
         Spacer(Modifier.height(26.dp))
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            // 中文用毛笔字,英文没有这些字,退回宋体
+
             val useBrush = LocalConfiguration.current.locales[0].language == "zh"
             HomeSectionTitle(useBrush = useBrush)
             Spacer(Modifier.weight(1f))
-            // 换一批
+
             Text(
                 text = stringResource(R.string.home_shuffle),
                 color = ink.cinnabar,
@@ -86,7 +85,6 @@ fun HomeScreen(
             return@Column
         }
 
-        // 三张卡片
         for ((index, poem) in poems.withIndex()) {
             PoemCard(poem = poem, onOpenPoem = onOpenPoem)
             if (index != poems.size - 1) {
@@ -140,7 +138,6 @@ private fun PoemCard(poem: Poem, onOpenPoem: (Poem) -> Unit) {
         )
         Spacer(Modifier.height(12.dp))
 
-        // 一句一行,太长的截一下,不然卡片太高
         val lines = poem.content.split("\n")
         val shown = if (lines.size > 4) lines.subList(0, 4) else lines
         for (line in shown) {

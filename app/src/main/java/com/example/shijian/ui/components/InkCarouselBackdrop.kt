@@ -27,7 +27,6 @@ val poemBackgrounds = listOf(
     R.drawable.poem_bg_5
 )
 
-// 背景图每 4 秒换一张,用 Crossfade 慢慢淡过去
 @Composable
 fun InkCarouselBackdrop(
     modifier: Modifier = Modifier,
@@ -53,7 +52,6 @@ fun InkCarouselBackdrop(
             )
         }
 
-        // 盖一层纸色,不然字压在画上看不清
         Box(modifier = Modifier.fillMaxSize().background(ink.paper.copy(alpha = 0.68f)))
 
         content()

@@ -68,7 +68,7 @@ fun AskAiScreen(
         turns = turns + Turn(q, null)
         scope.launch {
             val answer = repository.ask(poem, q)
-            // 答完把最后那条的答案补上
+
             val newList = ArrayList<Turn>(turns)
             if (newList.isNotEmpty()) {
                 newList[newList.size - 1] = Turn(q, answer)
@@ -78,7 +78,6 @@ fun AskAiScreen(
         }
     }
 
-    // 有新消息就滚到底下
     LaunchedEffect(turns.size) {
         if (turns.isNotEmpty()) {
             listState.animateScrollToItem(turns.size - 1)
@@ -128,7 +127,6 @@ fun AskAiScreen(
         Spacer(Modifier.height(12.dp))
         Box(Modifier.fillMaxWidth().height(0.6.dp).background(ink.line))
 
-        // 上面是聊天记录
         LazyColumn(
             modifier = Modifier.weight(1f).fillMaxWidth(),
             state = listState
@@ -146,7 +144,7 @@ fun AskAiScreen(
             items(turns.size) { index ->
                 val turn = turns[index]
                 Column(modifier = Modifier.fillMaxWidth().padding(top = 14.dp)) {
-                    // 我问的问题靠右显示
+
                     Text(
                         text = turn.question,
                         color = ink.bamboo,
@@ -171,7 +169,6 @@ fun AskAiScreen(
             item { Spacer(Modifier.height(12.dp)) }
         }
 
-        // 还没聊过,先给三个现成的问题
         if (turns.isEmpty()) {
             Row(modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
                 PresetChip(stringResource(R.string.ai_preset1)) { ask(it) }
@@ -183,7 +180,6 @@ fun AskAiScreen(
             Spacer(Modifier.height(6.dp))
         }
 
-        // 输入框和发送
         InkTextField(
             value = input,
             placeholder = stringResource(R.string.ai_placeholder),

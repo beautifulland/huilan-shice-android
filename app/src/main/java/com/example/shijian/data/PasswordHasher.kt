@@ -6,7 +6,6 @@ import java.security.SecureRandom
 
 object PasswordHasher {
 
-    // 存成"随机盐$摘要",这样一样的密码存出来也不一样
     fun hash(password: String): String {
         val salt = ByteArray(16)
         SecureRandom().nextBytes(salt)
@@ -16,7 +15,7 @@ object PasswordHasher {
     }
 
     fun verify(password: String, stored: String): Boolean {
-        // 没有 $ 说明是以前存的明文
+
         if (!stored.contains("$")) {
             return password == stored
         }

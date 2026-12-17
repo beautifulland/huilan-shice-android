@@ -61,7 +61,6 @@ fun MineScreen(
     val signature = user?.signature ?: ""
     val avatarChar = if (nickname.isEmpty()) (user?.account ?: "?").take(1) else nickname.take(1)
 
-    // 页面压在画上,垫一层纸
     Box(modifier = Modifier.fillMaxSize()) {
         Box(
             modifier = Modifier
@@ -85,7 +84,7 @@ fun MineScreen(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 26.dp)
     ) {
-        // 上半部分:头像、名字、签名
+
         Spacer(Modifier.height(30.dp))
         BrushPageTitle(
             text = stringResource(R.string.mine_title),
@@ -95,7 +94,7 @@ fun MineScreen(
         Spacer(Modifier.height(28.dp))
 
         Row(verticalAlignment = Alignment.CenterVertically) {
-            // 有头像显示图片,没有就用名字第一个字
+
             val avatarBitmap = remember(user?.id) {
                 if (user == null) null else AvatarStore.load(context, user.id)
             }
@@ -141,7 +140,6 @@ fun MineScreen(
         Box(Modifier.fillMaxWidth().height(0.6.dp).background(ink.line))
         Spacer(Modifier.height(20.dp))
 
-        // 下面是一列设置
         Row(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp).clickable { onEdit() }) {
             Text(stringResource(R.string.mine_edit), color = ink.ink, fontSize = 14.sp)
             Spacer(Modifier.weight(1f))
@@ -149,7 +147,6 @@ fun MineScreen(
         }
         Box(Modifier.fillMaxWidth().height(0.6.dp).background(ink.line.copy(alpha = 0.7f)))
 
-        // 显示模式三个选项
         Column(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
             Text(stringResource(R.string.mine_theme), color = ink.ink, fontSize = 14.sp)
             Spacer(Modifier.height(10.dp))
@@ -199,7 +196,7 @@ fun MineScreen(
         Box(Modifier.fillMaxWidth().height(0.6.dp).background(ink.line.copy(alpha = 0.7f)))
 
         Spacer(Modifier.height(40.dp))
-        // 退出登录
+
         Text(
             text = stringResource(R.string.mine_logout),
             color = ink.cinnabar,

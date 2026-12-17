@@ -5,20 +5,6 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-/**
- * AI 的 Key 不写死在代码里。
- * 本地开发时在 local.properties 里加一行 AI_API_KEY=sk-xxx(local.properties 不会提交),
- * 没有也没关系,App 里"我的 → AI 设置"也能填,都不填就走离线解析。
- */
-/**
- * 正式包的签名信息。
- * 放在 local.properties(不提交)里,四个键:
- *   STORE_FILE=keystore/huilan-release.jks
- *   STORE_PASSWORD=...
- *   KEY_ALIAS=huilan
- *   KEY_PASSWORD=...
- * 没配也能编译(release 会退回用 debug 签名),只是装到手机上时会和正式包签不上名。
- */
 val keystoreProps = Properties().apply {
     val file = rootProject.file("local.properties")
     if (file.exists()) {

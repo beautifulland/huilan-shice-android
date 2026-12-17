@@ -7,7 +7,6 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import java.util.Locale
 
-// 朗读就用系统自带的语音,一句一句念
 class TtsPlayer(context: Context) {
 
     private var tts: TextToSpeech? = null
@@ -28,14 +27,12 @@ class TtsPlayer(context: Context) {
                 return@TextToSpeech
             }
 
-            // 没有中文语音包的话提示一下
             val result = tts?.setLanguage(Locale.SIMPLIFIED_CHINESE)
             if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
                 mainHandler.post { onError?.invoke("手机里没有中文语音包,去系统设置里下载一下") }
                 return@TextToSpeech
             }
 
-            // 念诗慢一点
             tts?.setSpeechRate(0.88f)
             tts?.setPitch(0.86f)
             ready = true
@@ -64,7 +61,6 @@ class TtsPlayer(context: Context) {
                 }
             })
 
-            // 之前点过朗读、引擎还没准备好的,现在补上
             val pending = pendingLines
             pendingLines = null
             if (pending != null) {

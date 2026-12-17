@@ -46,8 +46,6 @@ fun MainScreen(
     val helper = remember { DbHelper(context) }
     val dao = remember { PoemDao(helper) }
 
-    // 诗有一千多首,列表只读题目作者和正文
-    // 读库放后台,首页先出来
     var poems by remember { mutableStateOf(listOf<Poem>()) }
     var loading by remember { mutableStateOf(true) }
     LaunchedEffect(Unit) {
@@ -58,13 +56,11 @@ fun MainScreen(
     var userVersion by remember { mutableStateOf(0) }
     val user = remember(userVersion) { helper.getUser(userId) }
 
-    // 每天挑三首短一点的,太长的卡片放不下
     val pool = remember(poems) {
         val shortPoems = poems.filter { it.content.length <= 60 }
         if (shortPoems.isEmpty()) poems else shortPoems
     }
 
-    // 随机挑三首当今日精选
     var picks by remember { mutableStateOf(listOf<Poem>()) }
     LaunchedEffect(pool) {
         picks = pool.shuffled().take(3)
@@ -80,16 +76,13 @@ fun MainScreen(
     var showingStats by remember { mutableStateOf(false) }
     var showingAiSettings by remember { mutableStateOf(false) }
     var askingAi by remember { mutableStateOf(false) }
-    // 收藏变了加一,详情页就刷新
+
     var favVersion by remember { mutableStateOf(0) }
 
-    // 历史删了加一,藏诗页重新读
     var noteVersion by remember { mutableStateOf(0) }
 
-    // 从我的点进来时,直接停在收藏或者历史
     var noteStartWithFavorites by remember { mutableStateOf(true) }
 
-    // 返回键:先把上面盖着的页面一个个关掉
     BackHandler(
         enabled = askingAi || showingAiSettings || editingProfile || showingStats || openedPoem != null
     ) {
@@ -137,7 +130,7 @@ fun MainScreen(
 
     val current = openedPoem
     if (current != null) {
-        // 离开详情页,记一下这次看了多久
+
         DisposableEffect(current.id) {
             val startTime = System.currentTimeMillis()
             onDispose {
@@ -169,7 +162,7 @@ fun MainScreen(
     }
 
     fun openPoem(poem: Poem) {
-        // 列表里只有摘要,点开再从库里取完整的
+
         openedPoem = dao.getById(poem.id) ?: poem
     }
 
@@ -192,7 +185,7 @@ fun MainScreen(
                 )
 
                 2 -> {
-                    // noteVersion 一变,下面就会重新查库
+
                     val favorites = remember(noteVersion) { dao.getFavorites(userId) }
                     val history = remember(noteVersion) { dao.getHistory(userId) }
                     NoteScreen(
@@ -272,7 +265,6 @@ private fun BottomBar(selected: Int, onSelect: (Int) -> Unit) {
         stringResource(R.string.tab_mine)
     )
 
-    // 中文才用毛笔字
     val useBrush = LocalConfiguration.current.locales[0].language == "zh"
 
     Column(modifier = Modifier.fillMaxWidth().background(ink.paperCard)) {

@@ -37,7 +37,7 @@ fun RegisterScreen(
     onBack: () -> Unit
 ) {
     val ink = LocalInk.current
-    // 键盘弹出来别把注册按钮挡住
+
     val scrollState = rememberScrollState()
     val imeBottom = WindowInsets.ime.getBottom(LocalDensity.current)
     LaunchedEffect(imeBottom) {
@@ -55,7 +55,7 @@ fun RegisterScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            // 输入框多,键盘一弹就要能滚
+
             .verticalScroll(scrollState)
             .imePadding()
             .padding(horizontal = 34.dp, vertical = 24.dp)
@@ -85,7 +85,6 @@ fun RegisterScreen(
         )
         Spacer(Modifier.height(34.dp))
 
-        // 四个输入框,昵称可以不填
         InkTextField(
             value = accountState.value,
             placeholder = stringResource(R.string.register_account_hint),
@@ -132,7 +131,7 @@ fun RegisterScreen(
                 if (db.hasAccount(account)) {
                     Toast.makeText(context, R.string.register_toast_taken, Toast.LENGTH_SHORT).show()
                 } else {
-                    // 没填昵称就用账号当昵称
+
                     val realNickname = if (nickname.isEmpty()) account else nickname
                     val id = db.addUser(account, password, realNickname)
                     if (id == -1L) {

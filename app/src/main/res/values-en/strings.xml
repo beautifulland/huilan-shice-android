@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">Huilan Poems</string>
 
-    <!-- Sign in -->
     <string name="login_subtitle">Rivers of verse, shores of poetry</string>
     <string name="login_account_hint">Account</string>
     <string name="login_seal_desc">seal</string>
@@ -16,7 +15,6 @@
     <string name="login_toast_wrong">Wrong account or password</string>
     <string name="login_toast_welcome">Welcome back</string>
 
-    <!-- Sign up -->
     <string name="register_back">Back to sign in</string>
     <string name="register_title">Sign up</string>
     <string name="register_account_hint">Account (3–12 characters)</string>
@@ -31,7 +29,6 @@
     <string name="register_toast_failed">Sign-up failed, please try again</string>
     <string name="register_toast_ok">Signed up — now sign in</string>
 
-    <!-- Main -->
     <string name="main_loading">Opening the book…</string>
     <string name="tab_home_char">P</string>
     <string name="tab_library_char">L</string>
@@ -42,7 +39,6 @@
     <string name="tab_note">Notes</string>
     <string name="tab_mine">Mine</string>
 
-    <!-- Home -->
     <string name="home_date">%1$d/%2$d</string>
     <string name="home_daily_title">DAILY PICKS</string>
     <string name="home_empty">No poems loaded, check the data</string>
@@ -50,14 +46,12 @@
     <string name="home_open_hint">Tap to see notes, translation and appreciation</string>
     <string name="home_footer">Every poem you meet is another ripple on the soul</string>
 
-    <!-- Library -->
     <string name="library_title">Poems</string>
     <string name="library_count">%1$d poems</string>
     <string name="library_search_hint">Search title, author or a line</string>
     <string name="library_empty">Nothing found, try another word</string>
     <string name="filter_all">All</string>
 
-    <!-- Dynasties and styles (stored in Chinese in the database) -->
     <string name="dynasty_tang">Tang</string>
     <string name="dynasty_song">Song</string>
     <string name="dynasty_five_dynasties">Five Dynasties</string>
@@ -81,7 +75,6 @@
     <string name="style_qu">Qu</string>
     <string name="style_gushi">Ancient verse</string>
 
-    <!-- Notes -->
     <string name="note_title">Notes</string>
     <string name="note_subtitle">Saved poems, and what you have read</string>
     <string name="note_favorites">Saved %1$d</string>
@@ -97,7 +90,6 @@
     <string name="note_no_favorites">Nothing saved yet — pick one in Poems</string>
     <string name="note_no_history">No reading history yet</string>
 
-    <!-- Detail -->
     <string name="detail_back">← Back</string>
     <string name="detail_favorite">Save</string>
     <string name="detail_favorited">Saved</string>
@@ -117,7 +109,6 @@
     <string name="detail_vertical">Vertical</string>
     <string name="detail_end">The end</string>
 
-    <!-- Mine -->
     <string name="mine_title">Mine</string>
     <string name="mine_account">Account: %1$s</string>
     <string name="mine_no_signature">No signature yet</string>
@@ -135,7 +126,6 @@
     <string name="mine_logout">Sign out</string>
     <string name="mine_version">%1$s 1.0</string>
 
-    <!-- Edit profile -->
     <string name="edit_avatar_camera">Take a photo</string>
     <string name="edit_avatar_gallery">Choose from gallery</string>
     <string name="edit_avatar_dialog_title">Change avatar</string>
@@ -154,7 +144,6 @@
     <string name="edit_toast_empty">Nickname cannot be empty</string>
     <string name="edit_toast_too_long">Nickname is too long</string>
 
-    <!-- Reading stats -->
     <string name="stats_title">Reading stats</string>
     <string name="stats_today">Today</string>
     <string name="stats_total">Total</string>
@@ -171,9 +160,6 @@
     <string name="stats_day_minus1">Yesterday</string>
     <string name="stats_day_today">Today</string>
 
-    <!-- Share -->
-
-    <!-- AI -->
     <string name="ai_title">Ask AI</string>
     <string name="ai_subtitle">%1$s · only this poem</string>
     <string name="ai_placeholder">Ask anything, e.g. what do these two lines mean?</string>

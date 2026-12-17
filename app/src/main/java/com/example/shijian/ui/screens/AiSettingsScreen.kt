@@ -57,7 +57,6 @@ fun AiSettingsScreen(onBack: () -> Unit) {
         )
         Spacer(Modifier.height(30.dp))
 
-        // key、模型、地址,填完保存
         Text(stringResource(R.string.ai_settings_key), color = ink.inkLight, fontSize = 12.sp)
         InkTextField(
             value = keyState.value,

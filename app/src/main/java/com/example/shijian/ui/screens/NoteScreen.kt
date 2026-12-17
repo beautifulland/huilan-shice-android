@@ -45,14 +45,13 @@ fun NoteScreen(
     onClearHistory: () -> Unit = {}
 ) {
     val ink = LocalInk.current
-    // 现在看的是收藏还是历史
+
     var showFavorites by remember(startWithFavorites) { mutableStateOf(startWithFavorites) }
-    // 管理模式,打开了每条后面才有删
+
     var managing by remember { mutableStateOf(false) }
     var askClear by remember { mutableStateOf(false) }
     val list = if (showFavorites) favorites else history
 
-    // 换标签就退出管理,免得下次进来还在管理
     fun switchTo(favorites: Boolean) {
         showFavorites = favorites
         managing = false
@@ -83,7 +82,7 @@ fun NoteScreen(
                     switchTo(false)
                 }
                 Spacer(Modifier.weight(1f))
-                // 有内容才显示管理
+
                 if (list.isNotEmpty()) {
                     Text(
                         text = stringResource(
@@ -126,7 +125,7 @@ fun NoteScreen(
                 )
             }
         } else {
-            // 和上面一样,垫一层纸
+
             Box(modifier = Modifier.fillMaxSize()) {
                 Box(
                     modifier = Modifier
@@ -150,7 +149,7 @@ fun NoteScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable {
-                                    // 管理模式下点一下就删
+
                                     if (managing) {
                                         if (showFavorites) {
                                             onDeleteFavorite(poem)
@@ -204,7 +203,7 @@ fun NoteScreen(
     if (askClear) {
         AlertDialog(
             onDismissRequest = { askClear = false },
-            // 弹框默认是紫色的,和纸色不搭,改成纸色
+
             containerColor = ink.paperCard,
             titleContentColor = ink.ink,
             textContentColor = ink.inkLight,

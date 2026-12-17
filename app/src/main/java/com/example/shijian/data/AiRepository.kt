@@ -35,8 +35,6 @@ class AiRepository(private val context: Context) {
         }
     }
 
-    // 有 key 的时候,直接把问题发给大模型
-
     private fun remoteAnswer(poem: Poem, question: String, key: String): String {
         val payload = JSONObject()
         payload.put("model", settings.model())
@@ -96,8 +94,6 @@ class AiRepository(private val context: Context) {
                 "作者简介:" + poem.authorIntro + "\n\n" +
                 "学生的问题:" + question
     }
-
-    // 没有 key 或者没网,就用诗里现成的注释拼一个回答
 
     private fun localAnswer(poem: Poem, question: String): String {
         val q = question.trim()

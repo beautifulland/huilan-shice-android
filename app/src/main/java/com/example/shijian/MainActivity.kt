@@ -29,19 +29,16 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        // 只有一个 Activity,换页面就是改这个 page
         setContent {
             val session = remember { Session(this@MainActivity) }
             val settings = remember { Settings(this@MainActivity) }
 
-            // 之前登录过就直接进主界面
             val pageState = remember { mutableStateOf(if (session.isLoggedIn()) "main" else "login") }
             val userIdState = remember { mutableStateOf(session.userId()) }
             val accountState = remember { mutableStateOf(session.account()) }
-            // 注册完回登录页,账号先填好
+
             val prefillState = remember { mutableStateOf("") }
 
-            // 0 跟系统 1 浅色 2 深色
             val themeModeState = remember { mutableStateOf(settings.themeMode()) }
             val systemDark = isSystemInDarkTheme()
             val darkNow = when (themeModeState.value) {
@@ -50,7 +47,6 @@ class MainActivity : ComponentActivity() {
                 else -> systemDark
             }
 
-            // 状态栏的字也要跟着深浅变,不然看不见
             SideEffect {
                 val controller = WindowCompat.getInsetsController(window, window.decorView)
                 controller.isAppearanceLightStatusBars = !darkNow
@@ -61,7 +57,7 @@ class MainActivity : ComponentActivity() {
                 val page = pageState.value
 
                 val screen: @Composable () -> Unit = {
-                    // 这里统一避让状态栏和底部手势条
+
                     Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
                         if (page == "login") {
                             LoginScreen(
@@ -80,7 +76,7 @@ class MainActivity : ComponentActivity() {
                             RegisterScreen(
                                 onRegisterSuccess = { account, password ->
                                     prefillState.value = account
-                                    // 注册完先把账号密码记上,省得再输
+
                                     session.setRemember(true, account, password)
                                     pageState.value = "login"
                                 },

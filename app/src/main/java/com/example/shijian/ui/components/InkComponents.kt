@@ -37,7 +37,7 @@ fun InkTextField(
     val ink = LocalInk.current
 
     Column(modifier = modifier.fillMaxWidth()) {
-        // 占位文字和输入框叠一起,这样点字也能点进去
+
         Box(modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp)) {
             BasicTextField(
                 value = value,

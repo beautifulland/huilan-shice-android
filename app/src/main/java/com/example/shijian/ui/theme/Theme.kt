@@ -26,7 +26,6 @@ val InkTypography = Typography(
 fun ShiJianTheme(darkTheme: Boolean, content: @Composable () -> Unit) {
     val ink = if (darkTheme) InkDark else InkLight
 
-    // 只把用得到的几个颜色换成墨色
     val scheme = if (darkTheme) {
         darkColorScheme(
             background = ink.paper,

@@ -19,7 +19,7 @@ class Session(context: Context) {
     }
 
     fun logout() {
-        // 只改登录状态,记住的账号密码不动
+
         sp.edit().putBoolean("logged_in", false).apply()
     }
 

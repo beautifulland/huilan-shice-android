@@ -47,7 +47,6 @@ fun LibraryScreen(
     var dynasty by remember { mutableStateOf("全部") }
     var style by remember { mutableStateOf("全部") }
 
-    // 把诗里出现过的朝代、文体都收集起来当选项
     val dynasties = ArrayList<String>()
     dynasties.add("全部")
     for (poem in poems) {
@@ -102,15 +101,13 @@ fun LibraryScreen(
                 onValueChange = { keyword = it }
             )
 
-            // 本来想在数据库里搜,后来发现就一千多首,直接在内存里筛也一样快
-            // 两排筛选:上面朝代,下面文体
             Spacer(Modifier.height(10.dp))
             Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
                 for (item in dynasties) {
                     val label = if (item == "全部") stringResource(R.string.filter_all) else dynastyText(item)
                     FilterChip(label, dynasty == item) {
                         dynasty = item
-                        // 点全部就把搜索词也清掉,不然看不到全部
+
                         if (item == "全部") keyword = ""
                     }
                     Spacer(Modifier.width(14.dp))
@@ -137,7 +134,7 @@ fun LibraryScreen(
                 Text(text = stringResource(R.string.library_empty), color = ink.inkLight, fontSize = 13.sp)
             }
         } else {
-            // 列表后面垫一层纸,不然小字压在画上看不清
+
             Box(modifier = Modifier.fillMaxSize()) {
                 Box(modifier = Modifier.fillMaxSize().background(ink.paper.copy(alpha = 0.35f)))
                 LazyColumn(modifier = Modifier.fillMaxSize()) {

@@ -52,12 +52,10 @@ fun PoemDetailScreen(
     val context = LocalContext.current
     val lines = poem.content.split("\n")
 
-    // 朗读就一个 player,页面关了要关掉它
     val player = remember { TtsPlayer(context) }
     var playing by remember { mutableStateOf(false) }
     var currentLine by remember { mutableStateOf(-1) }
 
-    // 字号和横竖排会存到手机里
     val settings = remember { Settings(context) }
     var fontLevel by remember { mutableStateOf(settings.fontLevel()) }
     var vertical by remember { mutableStateOf(settings.isVertical()) }
@@ -72,7 +70,7 @@ fun PoemDetailScreen(
         playing = false
         currentLine = -1
     }
-    // 念不了要说一声,不能点了没反应
+
     player.onError = { message ->
         playing = false
         currentLine = -1
@@ -83,7 +81,6 @@ fun PoemDetailScreen(
         onDispose { player.shutdown() }
     }
 
-    // 前面还有标题和正文,下面是注释这些
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -129,7 +126,6 @@ fun PoemDetailScreen(
 
         Spacer(Modifier.height(30.dp))
 
-        // 竖排用 VerticalPoemText,横排就一句一行
         if (vertical) {
             VerticalPoemText(lines = lines, fontSize = bodySize, currentLine = currentLine)
         } else {
@@ -145,7 +141,6 @@ fun PoemDetailScreen(
             }
         }
 
-        // 字号加减、横竖排切换
         FontToolbar(
             fontLevel = fontLevel,
             onFontMinus = {
@@ -168,7 +163,7 @@ fun PoemDetailScreen(
         )
 
         Spacer(Modifier.height(20.dp))
-        // 朗读和问 AI
+
         ReadBar(
             playing = playing,
             currentLine = currentLine,
@@ -178,7 +173,7 @@ fun PoemDetailScreen(
                     playing = false
                     currentLine = -1
                 } else {
-                    // 音量是 0 的话念了也听不见
+
                     val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
                     if (audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) == 0) {
                         Toast.makeText(context, R.string.detail_volume_zero, Toast.LENGTH_LONG).show()
@@ -194,7 +189,6 @@ fun PoemDetailScreen(
         Box(Modifier.fillMaxWidth().height(0.6.dp).background(ink.line))
         Spacer(Modifier.height(6.dp))
 
-        // 四段内容,哪段空着就不显示
         Section(
             mark = stringResource(R.string.detail_mark_note),
             title = stringResource(R.string.detail_note),

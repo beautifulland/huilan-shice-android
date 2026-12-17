@@ -59,13 +59,11 @@ fun EditProfileScreen(
     val nicknameState = remember { mutableStateOf(user?.nickname ?: "") }
     val signatureState = remember { mutableStateOf(user?.signature ?: "") }
 
-    // 点换头像先问一句:拍照还是从相册挑
     var showAvatarChooser by remember { mutableStateOf(false) }
     var cameraUri by remember { mutableStateOf<Uri?>(null) }
 
-    // 进来先看看有没有存过头像
     var avatarBitmap by remember { mutableStateOf(loadAvatar(context, user)) }
-    // 拍照:让系统相机拍,回来存下来
+
     val takePicture = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.TakePicture()
     ) { saved ->
@@ -78,7 +76,7 @@ fun EditProfileScreen(
                 Toast.makeText(context, R.string.edit_avatar_failed, Toast.LENGTH_SHORT).show()
             }
         }
-        // 临时文件用完删掉,不然越攒越多
+
         if (uri != null) {
             try {
                 val path = uri.path
@@ -86,7 +84,7 @@ fun EditProfileScreen(
                     java.io.File(path).delete()
                 }
             } catch (e: Exception) {
-                // 删不掉就算了
+
             }
         }
         cameraUri = null
@@ -113,10 +111,10 @@ fun EditProfileScreen(
             .imePadding()
             .padding(horizontal = 26.dp)
     ) {
-        // 标题放上面,返回放右边
+
         Spacer(Modifier.height(18.dp))
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            // 毛笔字里「料」是错的,所以这四个字用宋体
+
             Text(
                 text = stringResource(R.string.edit_title),
                 color = ink.ink,
@@ -133,7 +131,7 @@ fun EditProfileScreen(
         }
 
         Spacer(Modifier.height(24.dp))
-        // 点一下去相册挑
+
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
                 modifier = Modifier
@@ -170,7 +168,7 @@ fun EditProfileScreen(
         }
 
         Spacer(Modifier.height(26.dp))
-        // 和输入框下面那条线一样
+
         Box(Modifier.fillMaxWidth().height(0.8.dp).background(ink.line))
         Spacer(Modifier.height(20.dp))
 
@@ -201,7 +199,6 @@ fun EditProfileScreen(
             }
         })
 
-        // 保存和取消
         Spacer(Modifier.height(16.dp))
         Text(
             text = stringResource(R.string.edit_cancel),

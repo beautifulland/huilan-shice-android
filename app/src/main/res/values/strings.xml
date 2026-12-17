@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">汇澜诗册</string>
 
-    <!-- 登录 -->
     <string name="login_subtitle">词之彼川，诗之澜岸</string>
     <string name="login_account_hint">账号</string>
     <string name="login_seal_desc">印章</string>
@@ -16,7 +15,6 @@
     <string name="login_toast_wrong">账号或密码不对</string>
     <string name="login_toast_welcome">欢迎回来</string>
 
-    <!-- 注册 -->
     <string name="register_back">返回登录</string>
     <string name="register_title">注册</string>
     <string name="register_account_hint">账号(3 到 12 个字符)</string>
@@ -31,7 +29,6 @@
     <string name="register_toast_failed">注册失败,再试一次</string>
     <string name="register_toast_ok">注册成功,去登录吧</string>
 
-    <!-- 主界面 -->
     <string name="main_loading">正在翻开诗册…</string>
     <string name="tab_home_char">诗</string>
     <string name="tab_library_char">集</string>
@@ -42,7 +39,6 @@
     <string name="tab_note">藏诗</string>
     <string name="tab_mine">我的</string>
 
-    <!-- 首页 -->
     <string name="home_date">%1$d 月 %2$d 日</string>
     <string name="home_daily_title">每日精选</string>
     <string name="home_empty">还没有诗,检查一下数据</string>
@@ -50,14 +46,12 @@
     <string name="home_open_hint">点开看注释、译文和赏析</string>
     <string name="home_footer">与每一首诗的相遇都是一次灵魂的汇澜</string>
 
-    <!-- 诗库 -->
     <string name="library_title">诗库</string>
     <string name="library_count">%1$d 首</string>
     <string name="library_search_hint">搜题目、作者或者诗里的字</string>
     <string name="library_empty">没有找到,换个词试试</string>
     <string name="filter_all">全部</string>
 
-    <!-- 朝代和文体(数据里存的是中文,显示的时候翻译) -->
     <string name="dynasty_tang">唐</string>
     <string name="dynasty_song">宋</string>
     <string name="dynasty_five_dynasties">五代</string>
@@ -81,7 +75,6 @@
     <string name="style_qu">曲</string>
     <string name="style_gushi">古诗</string>
 
-    <!-- 藏诗 -->
     <string name="note_title">藏诗</string>
     <string name="note_subtitle">收藏的诗,读过的诗</string>
     <string name="note_favorites">收藏 %1$d</string>
@@ -97,7 +90,6 @@
     <string name="note_no_favorites">还没有收藏,去诗库里挑一首吧</string>
     <string name="note_no_history">还没读过诗</string>
 
-    <!-- 详情页 -->
     <string name="detail_back">← 返回</string>
     <string name="detail_favorite">收藏</string>
     <string name="detail_favorited">已收藏</string>
@@ -117,7 +109,6 @@
     <string name="detail_vertical">竖排</string>
     <string name="detail_end">到底了</string>
 
-    <!-- 我的 -->
     <string name="mine_title">我的</string>
     <string name="mine_account">账号:%1$s</string>
     <string name="mine_no_signature">还没有签名</string>
@@ -135,7 +126,6 @@
     <string name="mine_logout">退出登录</string>
     <string name="mine_version">%1$s 1.0</string>
 
-    <!-- 修改资料 -->
     <string name="edit_avatar_camera">拍照上传</string>
     <string name="edit_avatar_gallery">从相册选择</string>
     <string name="edit_avatar_dialog_title">换一张头像</string>
@@ -154,7 +144,6 @@
     <string name="edit_toast_empty">昵称不能为空</string>
     <string name="edit_toast_too_long">昵称太长了</string>
 
-    <!-- 阅读统计 -->
     <string name="stats_title">阅读统计</string>
     <string name="stats_today">今天</string>
     <string name="stats_total">累计</string>
@@ -171,9 +160,6 @@
     <string name="stats_day_minus1">昨天</string>
     <string name="stats_day_today">今天</string>
 
-    <!-- 分享 -->
-
-    <!-- AI -->
     <string name="ai_title">问 AI</string>
     <string name="ai_subtitle">%1$s · 只聊这一首</string>
     <string name="ai_placeholder">想问什么?比如"这两句什么意思"</string>

@@ -4,13 +4,13 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 data class InkColors(
-    val paper: Color,        // 背景,纸的颜色
-    val paperCard: Color,    // 卡片,比背景稍亮一点
-    val ink: Color,          // 主要文字,浓墨
-    val inkLight: Color,     // 次要文字,淡墨
-    val line: Color,         // 细线、边框
-    val cinnabar: Color,     // 印章的朱砂红
-    val bamboo: Color        // 少量点缀的竹青
+    val paper: Color,
+    val paperCard: Color,
+    val ink: Color,
+    val inkLight: Color,
+    val line: Color,
+    val cinnabar: Color,
+    val bamboo: Color
 )
 
 val InkLight = InkColors(
